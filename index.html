@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+</head>    
+    <body class="bg-light">
+    
+        <div class="container mt-5"><br>
+            <div class="card shadow mx-auto" style="max-width: 400px;"><br>
+                <div class="card-body">
+                    <h3 class="card-title text-center mb-4" style="color: royalblue;">Simple Calculator</h3><br>
+    
+                 
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">First Number</label>
+                        <input type="number" id="num1" class="form-control" placeholder="Enter first number">
+                        
+                    </div><br>
+    
+                    <!-- Operator -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Operation</label>
+                        <select id="operator" class="form-select">
+                            <option value="+">+ (Add)</option>
+                            <option value="-">- (Subtract)</option>
+                            <option value="*">* (Multiply)</option>
+                            <option value="/">/ (Divide)</option>
+                            <option value="%">% (Remainder)</option>
+                        </select>
+                    </div><br>
+    
+                
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Second Number</label>
+                        <input type="number" id="num2" class="form-control" placeholder="Enter second number">
+                           
+                    </div><br>
+    
+                    <div class="d-flex gap-2">
+                        <button onclick="calculate()" class="btn btn-primary w-100">Calculate</button><br><br>
+            
+                        <button onclick="clearFields()" class="btn btn-outline-secondary">Clear</button>
+                    </div><br>
+    
+                    
+                    <div id="resultBox" class="mt-4 p-3 rounded text-center 40px" style="display: none;"></div>
+    
+                </div>
+            </div>
+        </div>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js">
+        </script>
+
+    
+        <script>
+            function calculate() {
+                var raw1 = document.getElementById("num1").value;
+                var raw2 = document.getElementById("num2").value;
+                var op = document.getElementById("operator").value;
+                var result;
+
+                if (raw1 === "" || raw2 === "") {
+                    showResult("Please enter both numbers!", "darkorange", "lightyellow");
+                    return;
+                }
+
+                var n1 = Number(raw1);
+                var n2 = Number(raw2);
+
+                if (op == "+") {
+                    result = n1 + n2;
+                } else if (op == "-") {
+                    result = n1 - n2;
+                } else if (op == "*") {
+                    result = n1 * n2;
+                } else if (op == "/") {
+                    if (n2 == 0) {
+                        
+                        showResult("Cannot divide by zero!", "crimson", "mistyrose");
+                        return;
+                    }
+                    result = n1 / n2;
+                } else if (op == "%") {
+                    result = n1 % n2;
+                }
+
+               
+                showResult(n1 + " " + op + " " + n2 + " = <strong>" + result + "</strong>", "forestgreen", "honeydew");
+            }
+
+            
+            function showResult(message, textColor, bgColor) {
+                    var resultBox = document.getElementById("resultBox");
+                    resultBox.style.display = "block";
+                    resultBox.style.color = textColor;
+                    resultBox.style.backgroundColor = bgColor;
+                    resultBox.style.border = "1px solid " + textColor;
+                    resultBox.innerHTML = message;
+                }
+
+         
+            function clearFields() {
+                document.getElementById("num1").value = "";
+                document.getElementById("num2").value = "";
+                document.getElementById("operator").value = "+";
+                document.getElementById("resultBox").style.display = "none";
+            }
+
+         
+            
+        </script>
+    
+   
+
+</body>
+</html>
